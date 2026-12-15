@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from app.api.routes.search import router as search_router
 
 app = FastAPI(
     title="Sentinel OSINT API",
@@ -6,12 +7,14 @@ app = FastAPI(
     version="0.1.0"
 )
 
+app.include_router(search_router, prefix = "/api/v1")
+
 @app.get("/")
 async def root():
     return {
         "application": "Sentinel OSINT",
         "version": "0.1.0",
-        "status": "onlne"
+        "status": "online"
     }
 
 @app.get("/health")

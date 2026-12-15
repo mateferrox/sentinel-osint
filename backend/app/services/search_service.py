@@ -47,7 +47,7 @@ class SearchService:
             if record["platform"] not in request.platforms:
                 continue
             
-            if (record["first_name"].casefold() != request.first_name.stri().casefold()):
+            if (record["first_name"].casefold() != request.first_name.strip().casefold()):
                 continue
             
             if (record["last_name"].casefold() != request.last_name.strip().casefold()):

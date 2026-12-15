@@ -1,0 +1,75 @@
+from fastapi.testclient import TestClient
+from app.main import app
+
+
+client = TestClient(app)
+
+
+def test_health_check():
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "healthy"
+
+
+def test_search_profiles():
+
+    response = client.post(
+        "/api/v1/search/",
+        json={
+            "first_name": "Mario",
+            "last_name": "Rossi",
+            "location": "Padova",
+            "authorized": True
+        }
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["total_results"] == 3
+    assert data["simulated"] is True
+
+
+def test_unauthorized_search():
+
+    response = client.post(
+        "/api/v1/search/",
+        json={
+            "first_name": "Mario",
+            "last_name": "Rossi",
+            "authorized": False
+        }
+    )
+
+    assert response.status_code == 403
+
+
+def test_no_results():
+
+    response = client.post(
+        "/api/v1/search/",
+        json={
+            "first_name": "Luigi",
+            "last_name": "Verdi",
+            "authorized": True
+        }
+    )
+
+    assert response.status_code == 200
+    assert response.json()["total_results"] == 0
+
+
+def test_invalid_input():
+
+    response = client.post(
+        "/api/v1/search/",
+        json={
+            "first_name": "",
+            "last_name": "Rossi",
+            "authorized": True
+        }
+    )
+
+    assert response.status_code == 422
