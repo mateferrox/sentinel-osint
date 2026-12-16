@@ -29,10 +29,19 @@
     {
         "first_name": "Mario",
         "last_name": "Rossi",
-        "location": "Padova",
+        "location": "Milano",
+        "country": "Italia",
+        "platform": "instagram",
+        "username": "mario_milano_lab",
+        "url": "https://example.com/instagram/demo2"
+    },
+    {
+        "first_name": "Mario",
+        "last_name": "Rossi",
+        "location": "Roma",
         "country": "Italia",
         "platform": "youtube",
-        "username": "mariorossi_channel",
+        "username": "mario_rossi_channel",
         "url": "https://example.com/youtube/demo"
     }
 ]

@@ -37,9 +37,18 @@ class SocialProfile(BaseModel):
     source: str
     verified: bool = False
 
+class ProviderReport(BaseModel):
+    platform: Platform
+    status: str
+    total_results: int = 0
+    duration_ms: float = 0
+    error: str | None = None
+
 class SearchResponse(BaseModel):
     search_id: str
     status: str
     total_results: int
     simulated: bool
     profiles: list[SocialProfile]
+    duration_ms: float = 0
+    providers: list[ProviderReport] = Field(default_factory = list)
