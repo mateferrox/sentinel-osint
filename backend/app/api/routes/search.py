@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from app.models.search import (SearchRequest, SearchResponse)
+from app.models.search import (SearchRequest, SearchResponse, Platform)
 from app.services.search_service import SearchService
 
 router = APIRouter(prefix = "/search", tags = ["OSINT Search"])
@@ -13,3 +13,4 @@ async def search_profiles(request: SearchRequest):
     
     except PermissionError as error:
         raise HTTPException(status_code = 403, detail = str(error)) from error
+

@@ -1,5 +1,6 @@
 from fastapi.testclient import TestClient
 from app.main import app
+from app.models.search import Platform
 
 
 client = TestClient(app)
@@ -118,3 +119,8 @@ def test_platform_filter_multiple():
 
     platforms = {profile["platform"] for profile in response.json()["profiles"]}
     assert platforms == {"instagram", "tiktok"}
+
+def test_list_platforms():
+    response = client.get("/api/v1/platforms")
+    assert response.status_code == 200
+    assert set(response.json()) == {platform.value for platform in Platform}
