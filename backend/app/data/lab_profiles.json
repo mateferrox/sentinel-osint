@@ -1,0 +1,38 @@
+[
+    {
+        "first_name": "Mario",
+        "last_name": "Rossi",
+        "location": "Padova",
+        "platform": "instagram",
+        "country": "Italia",
+        "username": "mario_rossi_lab",
+        "url": "https://example.com/instagram/demo"
+    },
+    {
+        "first_name": "Mario",
+        "last_name": "Rossi",
+        "location": "Padova",
+        "country": "Italia",
+        "platform": "facebook",
+        "username": "mario.rossi.lab",
+        "url": "https://example.com/facebook/demo"
+    },
+    {
+        "first_name": "Mario",
+        "last_name": "Rossi",
+        "location": "Padova",
+        "country": "Italia",
+        "platform": "tiktok",
+        "username": "mariorossi_lab",
+        "url": "https://example.com/tiktok/demo"
+    },
+    {
+        "first_name": "Mario",
+        "last_name": "Rossi",
+        "location": "Padova",
+        "country": "Italia",
+        "platform": "youtube",
+        "username": "mariorossi_channel",
+        "url": "https://example.com/youtube/demo"
+    }
+]

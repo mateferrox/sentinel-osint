@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 from uuid import uuid4
 
 from app.models.search import (
@@ -7,44 +9,18 @@ from app.models.search import (
     SocialProfile
 )
 
-LAB_PROFILES = [
-    {
-        "first_name": "Mario",
-        "last_name": "Rossi",
-        "location": "Padova",
-        "platform": Platform.INSTAGRAM,
-        "country": "Italia",
-        "username": "mario_rossi_lab",
-        "url": "https://example.com/instagram/demo"
-    },
-    {
-        "first_name": "Mario",
-        "last_name": "Rossi",
-        "location": "Padova",
-        "country": "Italia",
-        "platform": Platform.FACEBOOK,
-        "username": "mario.rossi.lab",
-        "url": "https://example.com/facebook/demo"
-    },
-    {
-        "first_name": "Mario",
-        "last_name": "Rossi",
-        "location": "Padova",
-        "country": "Italia",
-        "platform": Platform.TIKTOK,
-        "username": "mariorossi_lab",
-        "url": "https://example.com/tiktok/demo"
-    },
-    {
-        "first_name": "Mario",
-        "last_name": "Rossi",
-        "location": "Padova",
-        "country": "Italia",
-        "platform": Platform.YOUTUBE,
-        "username": "mariorossi_channel",
-        "url": "https://example.com/youtube/demo"
-    },
-]
+DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "lab_profiles.json"
+
+def load_lab_profiles() -> list[dict]:
+    with DATA_FILE.open(encoding = "utf-8") as file:
+        profiles = json.load(file)
+    
+    for profile in profiles:
+        profile["platform"] = Platform(profile["platform"])
+    
+    return profiles
+
+LAB_PROFILES = load_lab_profiles()
 
 class SearchService:
 
