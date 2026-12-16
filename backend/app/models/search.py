@@ -1,24 +1,27 @@
 from enum import Enum
 from pydantic import BaseModel, Field
 
-class Plaform(str, Enum):
+class Platform(str, Enum):
     FACEBOOK = "facebook"
     INSTAGRAM = "instagram"
     TIKTOK = "tiktok"
     LINKEDIN = "linkedin"
     GITHUB = "github"
+    YOUTUBE = "youtube"
 
 class SearchRequest(BaseModel):
     first_name: str = Field(min_length=2, max_length=80)
     last_name: str = Field(min_length=2, max_length=80)
     location: str | None = Field(default=None, max_length=100)
     username: str | None = Field(default=None, max_length=100)
+    country: str | None = Field(default=None, min_length=2, max_length=100)
 
-    platforms: list[Plaform] = Field(
+    platforms: list[Platform] = Field(
         default_factory=lambda: [
-            Plaform.FACEBOOK,
-            Plaform.INSTAGRAM,
-            Plaform.TIKTOK
+            Platform.FACEBOOK,
+            Platform.INSTAGRAM,
+            Platform.TIKTOK,
+            Platform.YOUTUBE
         ],
         min_length=1
     )
@@ -26,10 +29,11 @@ class SearchRequest(BaseModel):
     authorized: bool = False
 
 class SocialProfile(BaseModel):
-    platform: Plaform
+    platform: Platform
     username: str
     display_name: str
     url: str
+    country: str
     source: str
     verified: bool = False
 

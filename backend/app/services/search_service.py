@@ -1,7 +1,7 @@
 from uuid import uuid4
 
 from app.models.search import (
-    Plaform,
+    Platform,
     SearchRequest,
     SearchResponse,
     SocialProfile
@@ -12,7 +12,8 @@ LAB_PROFILES = [
         "first_name": "Mario",
         "last_name": "Rossi",
         "location": "Padova",
-        "platform": Plaform.INSTAGRAM,
+        "platform": Platform.INSTAGRAM,
+        "country": "Italia",
         "username": "mario_rossi_lab",
         "url": "https://example.com/instagram/demo"
     },
@@ -20,7 +21,8 @@ LAB_PROFILES = [
         "first_name": "Mario",
         "last_name": "Rossi",
         "location": "Padova",
-        "platform": Plaform.FACEBOOK,
+        "country": "Italia",
+        "platform": Platform.FACEBOOK,
         "username": "mario.rossi.lab",
         "url": "https://example.com/facebook/demo"
     },
@@ -28,10 +30,20 @@ LAB_PROFILES = [
         "first_name": "Mario",
         "last_name": "Rossi",
         "location": "Padova",
-        "platform": Plaform.TIKTOK,
+        "country": "Italia",
+        "platform": Platform.TIKTOK,
         "username": "mariorossi_lab",
         "url": "https://example.com/tiktok/demo"
-    }
+    },
+    {
+        "first_name": "Mario",
+        "last_name": "Rossi",
+        "location": "Padova",
+        "country": "Italia",
+        "platform": Platform.YOUTUBE,
+        "username": "mariorossi_channel",
+        "url": "https://example.com/youtube/demo"
+    },
 ]
 
 class SearchService:
@@ -59,6 +71,9 @@ class SearchService:
             if request.username and (record["username"].casefold() != request.username.strip().casefold()):
                 continue
 
+            if request.country and (record["country"].casefold() != request.country.strip().casefold()):
+                continue
+
             profiles.append(SocialProfile(
                 platform = record["platform"],
                 username = record["username"],
@@ -67,6 +82,7 @@ class SearchService:
                     f'{record["last_name"]}'
                 ),
                 url = record["url"],
+                country = record["country"],
                 source = "synthetic_lab_dataset",
                 verified = False
             ))

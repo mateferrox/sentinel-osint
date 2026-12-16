@@ -20,6 +20,7 @@ def test_search_profiles():
             "first_name": "Mario",
             "last_name": "Rossi",
             "location": "Padova",
+            "country": "Italia",
             "authorized": True
         }
     )
@@ -28,7 +29,7 @@ def test_search_profiles():
 
     data = response.json()
 
-    assert data["total_results"] == 3
+    assert data["total_results"] == 4
     assert data["simulated"] is True
 
 
@@ -68,8 +69,22 @@ def test_invalid_input():
         json={
             "first_name": "",
             "last_name": "Rossi",
-            "authorized": True
+            "authorized": True,
         }
     )
 
     assert response.status_code == 422
+
+def test_country_filter_excludes():
+    response = client.post(
+        "/api/v1/search/",
+        json = {
+            "first_name": "Mario",
+            "last_name": "Rossi",
+            "country": "Francia",
+            "authorized": True
+        }
+    )
+
+    assert response.status_code == 200
+    assert response.json()["total_results"] == 0
