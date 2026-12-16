@@ -13,7 +13,6 @@ def test_health_check():
 
 
 def test_search_profiles():
-
     response = client.post(
         "/api/v1/search/",
         json={
@@ -34,7 +33,6 @@ def test_search_profiles():
 
 
 def test_unauthorized_search():
-
     response = client.post(
         "/api/v1/search/",
         json={
@@ -48,7 +46,6 @@ def test_unauthorized_search():
 
 
 def test_no_results():
-
     response = client.post(
         "/api/v1/search/",
         json={
@@ -63,7 +60,6 @@ def test_no_results():
 
 
 def test_invalid_input():
-
     response = client.post(
         "/api/v1/search/",
         json={
@@ -88,3 +84,37 @@ def test_country_filter_excludes():
 
     assert response.status_code == 200
     assert response.json()["total_results"] == 0
+
+def test_platform_filter():
+    response = client.post(
+        "/api/v1/search/",
+        json = {
+            "first_name": "Mario",
+            "last_name": "Rossi",
+            "platforms": ["youtube"],
+            "authorized": True
+        }
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["total_results"] == 1
+    assert data["profiles"][0]["platform"] == "youtube"
+
+def test_platform_filter_multiple():
+    response = client.post(
+        "/api/v1/search/",
+        json = {
+            "first_name": "Mario",
+            "last_name": "Rossi",
+            "platforms": ["instagram", "tiktok"],
+            "authorized": True
+        }
+    )
+
+    assert response.status_code == 200
+
+    platforms = {profile["platform"] for profile in response.json()["profiles"]}
+    assert platforms == {"instagram", "tiktok"}
