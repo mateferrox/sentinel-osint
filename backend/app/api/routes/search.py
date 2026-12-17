@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException, Depends
-from app.models.search import (SearchRequest, SearchResponse)
+from app.models.search import SearchRequest
+from app.models.analysis import AnalysisResponse
 from app.providers.registry import (create_default_registry)
 from app.core.engine import ProviderEngine
 from app.services.search_service import SearchService
@@ -12,7 +13,7 @@ def get_search_service() -> SearchService:
     
     return SearchService(engine)
 
-@router.post("/", response_model = SearchResponse)
+@router.post("/", response_model = AnalysisResponse)
 async def search_profiles(request: SearchRequest,service: SearchService = Depends(get_search_service)):
 
     try:

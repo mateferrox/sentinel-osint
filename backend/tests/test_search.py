@@ -130,3 +130,34 @@ def test_list_providers():
     assert response.status_code == 200
     platforms = {provider["platform"] for provider in response.json()}
     assert platforms == {"facebook", "instagram", "tiktok", "youtube"}
+
+
+def test_analysis_pipeline():
+    response = client.post(
+        "/api/v1/search/",
+        json = {
+            "first_name": "Mario",
+            "last_name": "Rossi",
+            "location": "Padova",
+            "authorized": True
+        }
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["raw_results"] == 3
+    assert data["total_results"] == 3
+    assert data["evidence_count"] == 3
+    assert data["duplicates_removed"] == 0
+    assert data["normalization_errors"] == 0
+
+    evidence_ids = {
+        item["evidence_id"]
+        for item in data["evidences"]
+    }
+
+    for profile in data["profiles"]:
+        assert profile["normalized"] is True
+        assert profile["verified"] is False
+        assert profile["evidence_id"] in evidence_ids

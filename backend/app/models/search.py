@@ -36,6 +36,8 @@ class SocialProfile(BaseModel):
     country: str
     source: str
     verified: bool = False
+    normalized: bool = False
+    evidence_id: str | None = None
 
 class ProviderReport(BaseModel):
     platform: Platform
