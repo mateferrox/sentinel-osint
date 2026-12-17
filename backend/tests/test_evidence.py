@@ -7,6 +7,7 @@ def create_evidence():
         platform = Platform.INSTAGRAM,
         username = "@sentinel_lab",
         display_name = "   Sentinel Lab   ",
+        url = "https://example.com/demo",
         source = "synthetic_lab_dataset"
     )
 

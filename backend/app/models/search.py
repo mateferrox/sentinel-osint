@@ -33,7 +33,7 @@ class SocialProfile(BaseModel):
     username: str
     display_name: str
     url: str
-    country: str
+    country: str | None = None
     source: str
     verified: bool = False
     normalized: bool = False
