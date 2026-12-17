@@ -124,3 +124,9 @@ def test_list_platforms():
     response = client.get("/api/v1/platforms")
     assert response.status_code == 200
     assert set(response.json()) == {platform.value for platform in Platform}
+
+def test_list_providers():
+    response = client.get("/api/v1/providers")
+    assert response.status_code == 200
+    platforms = {provider["platform"] for provider in response.json()}
+    assert platforms == {"facebook", "instagram", "tiktok", "youtube"}
