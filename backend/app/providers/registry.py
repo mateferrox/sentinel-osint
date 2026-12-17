@@ -3,6 +3,7 @@ from app.providers.base import BaseProvider
 from app.providers.facebook import FacebookProvider
 from app.providers.instagram import InstagramProvider
 from app.providers.tiktok import TikTokProvider
+from app.providers.youtube import YouTubeProvider
 
 class ProviderRegistry:
 
@@ -24,6 +25,7 @@ def create_default_registry() -> ProviderRegistry:
     registry.register(FacebookProvider())
     registry.register(InstagramProvider())
     registry.register(TikTokProvider())
+    registry.register(YouTubeProvider())
 
     return registry
     

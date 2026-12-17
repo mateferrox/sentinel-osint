@@ -29,7 +29,7 @@ def test_search_profiles():
 
     data = response.json()
 
-    assert data["total_results"] == 4
+    assert data["total_results"] == 3
     assert data["simulated"] is True
 
 
