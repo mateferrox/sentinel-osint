@@ -1,8 +1,9 @@
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
-from app.api.routes.search import get_search_service
-from app.models.search import (Platform, SearchRequest, SearchResponse, SocialProfile)
+from app.api.routes.search import (get_search_service, get_persistence_service)
+from app.models.analysis import AnalysisResponse
+from app.models.search import (Platform, SearchRequest, SocialProfile)
 
 client = TestClient(app)
 
@@ -11,10 +12,10 @@ class FakeSearchService:
     def __init__(self):
         self.calls: list[SearchRequest] = []
     
-    async def search(self, request: SearchRequest) -> SearchResponse:
+    async def search(self, request: SearchRequest) -> AnalysisResponse:
         self.calls.append(request)
 
-        return SearchResponse(
+        return AnalysisResponse(
             search_id = "fake-search-id",
             status = "completed",
             total_results = 1,
@@ -30,17 +31,34 @@ class FakeSearchService:
                 )
             ]
         )
-    
+
+
+class FakePersistenceService:
+
+    def __init__(self):
+        self.saved: list[AnalysisResponse] = []
+
+    async def save_analysis(self, analysis: AnalysisResponse) -> str:
+        self.saved.append(analysis)
+        return analysis.search_id
+
+
 @pytest.fixture
-def fake_service():
+def fake_persistence():
+    return FakePersistenceService()
+
+
+@pytest.fixture
+def fake_service(fake_persistence):
     fake = FakeSearchService()
     app.dependency_overrides[get_search_service] = lambda: fake
+    app.dependency_overrides[get_persistence_service] = lambda: fake_persistence
 
     yield fake
 
     app.dependency_overrides.clear()
     
-def test_search_uses_fake_service(fake_service):
+def test_search_uses_fake_service(fake_service, fake_persistence):
     response = client.post(
         "/api/v1/search/",
         json = {
@@ -58,3 +76,5 @@ def test_search_uses_fake_service(fake_service):
     assert data["profiles"][0]["username"] == "fake_user"
     assert len(fake_service.calls) == 1
     assert fake_service.calls[0].first_name == "Mario"
+    assert len(fake_persistence.saved) == 1
+    assert fake_persistence.saved[0].search_id == "fake-search-id"

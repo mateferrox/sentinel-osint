@@ -1,6 +1,10 @@
+import pytest
+from unittest.mock import AsyncMock
 from fastapi.testclient import TestClient
 from app.main import app
+from app.db.session import get_db
 from app.models.search import Platform
+from app.services.persistence_service import (PersistenceService)
 
 
 client = TestClient(app)
@@ -188,3 +192,22 @@ def test_verification_pipeline():
     
     for profile in data["profiles"]:
         assert profile["verified"] is False
+
+@pytest.fixture(autouse = True)
+def isolate_persistence(monkeypatch):
+    async def override_get_db():
+        yield AsyncMock()
+    
+    previous = app.dependency_overrides.get(get_db)
+    app.dependency_overrides[get_db] = (override_get_db)
+    monkeypatch.setattr(
+        PersistenceService,
+        "save_analysis",
+        AsyncMock(return_value = "test-analysis-id")
+    )
+    yield
+
+    if previous is None:
+        app.dependency_overrides.pop(get_db, None)
+    else:
+        app.dependency_overrides[get_db] = (previous)
