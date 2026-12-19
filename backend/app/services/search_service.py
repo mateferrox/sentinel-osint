@@ -7,6 +7,8 @@ from app.core.engine import ProviderEngine
 from app.services.normalization_service import (NormalizationService)
 from app.services.deduplication_service import (DeduplicationService)
 from app.services.evidence_service import (EvidenceService)
+from app.services.verification_service import (VerificationService)
+from app.models.verification import (VerificationStatus)
 
 logger = logging.getLogger(__name__)
 
@@ -17,6 +19,7 @@ class SearchService:
         self.normalizer = NormalizationService()
         self.deduplicator = DeduplicationService()
         self.evicence_service = EvidenceService()
+        self.verification_service = VerificationService()
     
     async def search(self, request: SearchRequest) -> AnalysisResponse:
         if not request.authorized:
@@ -54,6 +57,37 @@ class SearchService:
 
         duplicates_removed = (len(normalized_profiles) - len(unique_profiles))
 
+        verification_reports = (
+            self.verification_service.verify_all(evidences)
+        )
+
+        valid_evidences = sum(
+            report.status == VerificationStatus.VALID
+            for report in verification_reports
+        )
+
+        invalid_evidences = sum(
+            report.status == VerificationStatus.INVALID
+            for report in verification_reports
+        )
+
+        review_required = sum(
+            report.requires_human_review
+            for report in verification_reports
+        )
+
+        quality_scores = [
+            report.quality_score
+            for report in verification_reports
+            if report.quality_score is not None
+        ]
+
+        average_quality_score = (
+            round(sum(quality_scores) / len(quality_scores), 2)
+            if quality_scores
+            else None
+        )
+
         completed = sum(report.status == "completed" for report in reports)
 
         if completed == 0:
@@ -79,5 +113,10 @@ class SearchService:
             profiles = unique_profiles,
             evidences = evidences,
             providers = reports,
-            duration_ms = round(duration, 2)
+            duration_ms = round(duration, 2),
+            verification_reports = verification_reports,
+            valid_evidences = valid_evidences,
+            invalid_evidences = invalid_evidences,
+            review_required = review_required,
+            average_quality_score = average_quality_score
         )

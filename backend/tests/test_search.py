@@ -161,3 +161,30 @@ def test_analysis_pipeline():
         assert profile["normalized"] is True
         assert profile["verified"] is False
         assert profile["evidence_id"] in evidence_ids
+
+
+def test_verification_pipeline():
+    response = client.post(
+        "/api/v1/search/",
+        json = {
+            "first_name": "Mario",
+            "last_name": "Rossi",
+            "location": "Padova",
+            "authorized": True
+        }
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["valid_evidences"] == 3
+    assert data["invalid_evidences"] == 0
+    assert data["review_required"] == 3
+    assert data["average_quality_score"] == 100.0
+    assert len(data["verification_reports"]) == 3
+
+    for report in data["verification_reports"]:
+        assert report["status"] == "valid"
+        assert len(report["rules"]) == 4
+    
+    for profile in data["profiles"]:
+        assert profile["verified"] is False
