@@ -3,6 +3,7 @@ from app.api.routes.search import router as search_router
 from app.api.routes.platforms import router as platforms_router
 from app.api.routes.providers import router as providers_router
 from app.api.routes.analyses import router as analyses_router
+from app.api.routes.intelligence import (router as intelligence_router)
 
 app = FastAPI(
     title="Sentinel OSINT API",
@@ -14,6 +15,7 @@ app.include_router(search_router, prefix = "/api/v1")
 app.include_router(platforms_router, prefix = "/api/v1")
 app.include_router(providers_router, prefix = "/api/v1")
 app.include_router(analyses_router, prefix = "/api/v1")
+app.include_router(intelligence_router, prefix = "/api/v1")
 
 @app.get("/")
 async def root():
