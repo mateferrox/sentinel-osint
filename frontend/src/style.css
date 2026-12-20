@@ -1,0 +1,396 @@
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  --line: #253135;
+  --accent: #b2f674;
+  --muted: #97acaf;
+  background: #080e11;
+  color: #e3eeee;
+  font:
+    14px Arial,
+    sans-serif;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #0b1317;
+  border-right: 1px solid var(--line);
+  width: 208px;
+  padding: 32px 18px;
+}
+strong,
+h2,
+button,
+nav a,
+header,
+.filters,
+.stats section,
+.legend,
+form,
+label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+strong {
+  font: bold 19px monospace;
+  letter-spacing: 2px;
+}
+strong svg {
+  stroke: var(--accent);
+  width: 28px;
+  height: 30px;
+}
+small,
+footer,
+th,
+td,
+text {
+  font-family: monospace;
+}
+small,
+footer {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1.3px;
+}
+aside small {
+  margin-left: 40px;
+}
+nav {
+  margin-top: 54px;
+}
+nav a {
+  padding: 14px;
+  color: var(--muted);
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+.active,
+nav a:hover {
+  color: var(--accent);
+  background: #192922;
+}
+footer {
+  position: absolute;
+  bottom: 26px;
+  line-height: 2;
+  letter-spacing: 0;
+}
+i {
+  display: inline-block;
+  background: var(--accent);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+main {
+  margin-left: 208px;
+  padding: 32px 4vw;
+  max-width: 1550px;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+header small {
+  color: var(--accent);
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  font-weight: bold;
+  margin-top: 6px;
+}
+button,
+input,
+select {
+  background: #0b1216;
+  padding: 10px 14px;
+  border: 1px solid #334347;
+  border-radius: 5px;
+  font-size: 13px;
+  min-width: 0;
+}
+button,
+select,
+.dot,
+tr {
+  cursor: pointer;
+}
+button:hover,
+select:hover {
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.primary {
+  color: #102015;
+  background: var(--accent);
+  font-weight: bold;
+  border: 0;
+  padding: 13px 17px;
+}
+.primary:hover {
+  background: #cefca7;
+}
+.lucide {
+  width: 17px;
+  height: 17px;
+}
+.stats,
+.scope {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+section {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #0e171c;
+  min-width: 0;
+  overflow: hidden;
+}
+.stats section {
+  padding: 16px 21px;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 18px;
+}
+.stats svg {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+  background: #1b2c26;
+  padding: 9px;
+  border-radius: 6px;
+}
+.stats b {
+  display: block;
+  color: white;
+  font: 600 27px monospace;
+  margin-top: 3px;
+}
+.scope {
+  grid-template-columns: 1.1fr 1fr;
+}
+h2 {
+  font-weight: bold;
+  font-size: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+}
+h2 svg {
+  color: var(--muted);
+}
+h2 small {
+  margin-left: auto;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.screen {
+  background:
+    radial-gradient(ellipse, #16302655, transparent),
+    radial-gradient(#253438 0.8px, transparent 1px) 0 0/14px 14px,
+    #0b1417;
+}
+.screen h2 {
+  background: #0e171c;
+}
+.screen > svg {
+  width: 100%;
+  height: 246px;
+  margin-top: 6px;
+}
+.dot:hover circle {
+  stroke: white;
+}
+.screen p {
+  text-align: center;
+  font: 11px monospace;
+  margin: 7px 0 13px;
+  color: var(--muted);
+}
+.legend {
+  margin: 18px 22px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.legend b {
+  display: block;
+  font: 20px monospace;
+  color: white;
+  margin-top: 4px;
+}
+.filters {
+  padding: 14px 20px;
+  flex-wrap: wrap;
+}
+.filters label {
+  position: relative;
+  flex: 1;
+}
+.filters label svg {
+  position: absolute;
+  left: 11px;
+  color: var(--muted);
+}
+.filters input {
+  padding-left: 37px;
+  width: 100%;
+}
+table {
+  width: 100%;
+  white-space: nowrap;
+  font-size: 13px;
+}
+th,
+td {
+  text-align: left;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+}
+th {
+  color: var(--muted);
+  background: #0a1216;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font: 11px monospace;
+}
+td button {
+  font: 600 13px monospace;
+  border: none;
+  padding: 0;
+  background: none;
+  color: #deeee3;
+}
+td:last-child {
+  color: var(--muted);
+}
+tbody tr:hover {
+  background: #1b2a2a;
+}
+p,
+.detail,
+form {
+  padding: 22px;
+  line-height: 1.65;
+}
+.detail {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.detail h2,
+.detail p,
+.detail label {
+  padding: 12px 0;
+}
+.detail label {
+  accent-color: var(--accent);
+}
+.detail button {
+  margin-top: 14px;
+}
+h3 {
+  color: var(--accent);
+}
+form input {
+  flex: 1;
+}
+[role="alert"] {
+  color: #ffb077;
+}
+@media (max-width: 1050px) {
+  aside {
+    position: static;
+    width: auto;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  nav {
+    display: flex;
+    margin: 0;
+  }
+  footer,
+  aside small {
+    display: none;
+  }
+  main {
+    margin: auto;
+    padding: 20px;
+  }
+}
+@media (max-width: 780px) {
+  .scope {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    display: block;
+  }
+  nav a {
+    font-size: 12px;
+    padding: 10px 6px;
+    gap: 4px;
+    margin: 10px 6px 0 0;
+  }
+  main {
+    padding: 14px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  .stats svg {
+    display: none;
+  }
+  .stats,
+  .scope {
+    gap: 7px;
+  }
+  .stats section {
+    padding: 12px 6px;
+    font-size: 11px;
+  }
+  .stats b {
+    font-size: 21px;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+  .screen > svg {
+    height: auto;
+  }
+  .filters {
+    padding: 10px;
+    gap: 5px;
+  }
+  .filters input,
+  .filters select {
+    font-size: 12px;
+    padding-right: 4px;
+  }
+  .filters label {
+    min-width: 120px;
+  }
+  h2 {
+    font-size: 14px;
+    padding: 14px 10px;
+  }
+  small {
+    font-size: 10px;
+  }
+  .primary {
+    padding: 11px;
+  }
+  .detail h2 {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+}
