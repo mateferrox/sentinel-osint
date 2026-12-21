@@ -1,0 +1,153 @@
+.graph-panel {
+  margin-top: 20px;
+}
+.graph-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid #253135;
+  flex-wrap: wrap;
+}
+.graph-header > div {
+  flex: 1;
+}
+.graph-header h2 {
+  padding: 6px 0 0;
+  border: 0;
+  font-size: 20px;
+}
+.graph-header select {
+  max-width: 230px;
+}
+.graph-toolbar {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #253135;
+}
+.graph-kinds {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.graph-kinds label {
+  font-size: 12px;
+  gap: 5px;
+}
+.graph-kinds input {
+  accent-color: #b2f674;
+}
+.graph-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 235px;
+}
+.graph-field {
+  height: 540px;
+  min-width: 0;
+  background: #091215;
+}
+.graph-inspector {
+  border-left: 1px solid #253135;
+  min-width: 0;
+}
+.graph-inspector h2 {
+  padding: 15px;
+  font-size: 14px;
+}
+.graph-details {
+  padding: 15px;
+  overflow-wrap: anywhere;
+}
+.graph-details h3 {
+  margin: 8px 0;
+  font-size: 16px;
+}
+.graph-details p {
+  padding: 10px 0;
+  font-size: 13px;
+}
+.graph-code {
+  font-family: monospace;
+}
+.entity-node {
+  width: 205px;
+  min-height: 91px;
+  border: 1px solid #39534c;
+  border-radius: 6px;
+  background: #102026;
+  padding: 11px 13px;
+  box-shadow: 0 6px 16px #0005;
+}
+.entity-selected {
+  outline: 2px solid #b2f67444;
+}
+.entity-type {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #95b9ac;
+}
+.entity-type svg {
+  width: 14px;
+  height: 14px;
+}
+.entity-title {
+  font: 600 16px monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 7px 0 5px;
+  color: #e3eeee;
+}
+.entity-state {
+  font: 11px monospace;
+}
+.react-flow__handle {
+  background: #a3c6b7;
+  border: 1px solid #0e171c;
+}
+.react-flow__minimap {
+  background: #101d22 !important;
+}
+.graph-footer {
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  color: #91aaa4;
+  font: 11px monospace;
+  border-top: 1px solid #253135;
+}
+@media (max-width: 850px) {
+  .graph-grid {
+    grid-template-columns: 1fr;
+  }
+  .graph-field {
+    height: 440px;
+  }
+  .graph-inspector {
+    border-top: 1px solid #253135;
+    border-left: 0;
+  }
+  .graph-footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+.graph-field .react-flow {
+  background: #091215;
+}
+.graph-field .react-flow__minimap {
+  width: 128px;
+  height: 83px;
+}
+.graph-field .react-flow__minimap svg {
+  width: 100%;
+  height: 100%;
+}

@@ -38,6 +38,8 @@ import {
 } from "./api";
 import { Scope, label, color, stamp } from "./Scope";
 import "./style.css";
+import { GraphView } from "./Graph";
+import { Network } from "lucide-react";
 
 function App() {
   const client = useQueryClient();
@@ -98,6 +100,7 @@ function App() {
     ["/", "Panoramica", LayoutDashboard],
     ["/archivio", "Registro", Archive],
     ["/report", "Report AI", FileText],
+    ["/graph", "Link analysis", Network],
   ] as const;
   return (
     <>
@@ -105,7 +108,7 @@ function App() {
         <strong>
           <Shield /> SENTINEL
         </strong>
-        <small>OSINT / LAB 07</small>
+        <small>OSINT / LAB 08</small>
         <nav>
           {links.map(([url, name, I]) => (
             <NavLink key={url} to={url}>
@@ -149,7 +152,9 @@ function App() {
             Report non disponibile. Verifica ID, provider e backend.
           </p>
         )}
-        {path === "/nuova" ? (
+        {path === "/graph" ? (
+          <GraphView cases={rows} reports={reports} />
+        ) : path === "/nuova" ? (
           <section className="detail">
             <h2>
               <ScanLine />

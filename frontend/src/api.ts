@@ -16,18 +16,20 @@ export type Report = {
     limitations: string[];
     recommendations: string[];
     findings: {
-        title: string;
-        explanation: string;
-        evidence_ids: string[] 
+      title: string;
+      explanation: string;
+      evidence_ids: string[]
     }[];
   };
 };
 export const demo = import.meta.env.VITE_SOURCE !== "api";
 const http = axios.create({
-    baseURL: "/api/v1",
-    timeout: 110000 
+  baseURL: "/api/v1",
+  timeout: 110000
 });
+
 export const platforms = ["facebook", "instagram", "tiktok"];
+export const demoProviderSelections = new Map<string, string[]>();
 const anchor = Date.now();
 
 const rows: Case[] = Array.from({ length: 36 }, (_, i) => ({
@@ -62,6 +64,8 @@ export async function run(selected: string[]): Promise<string> {
       })
     ).data.search_id;
   const id = "LAB-" + (3051 + rows.length);
+
+  demoProviderSelections.set(id, [...selected]);
   rows.unshift({
     analysis_id: id,
     created_at: new Date().toISOString(),
@@ -73,8 +77,9 @@ export async function run(selected: string[]): Promise<string> {
   return id;
 }
 export async function generate(c: Case): Promise<Report> {
-  if (!demo)
+  if (!demo) {
     return (await http.post("/intelligence/analyses/" + c.analysis_id)).data;
+  }
   return {
     analysis_id: c.analysis_id,
     report_id: "R-" + c.analysis_id,
@@ -94,6 +99,5 @@ export async function generate(c: Case): Promise<Report> {
   };
 }
 export async function lookup(id: string): Promise<Report> {
-  return (await http.get("/intelligence/reports/" + encodeURIComponent(id)))
-    .data;
+  return (await http.get("/intelligence/reports/" + encodeURIComponent(id))).data;
 }
