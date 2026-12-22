@@ -1,0 +1,9 @@
+.git
+node_modules
+dist
+api-dist
+.env
+.env.*
+*.log
+*.pem
+*.key

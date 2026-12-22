@@ -1,0 +1,20 @@
+name: docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ci-placeholder-password
+      JWT_SECRET: ci-placeholder-jwt-secret-0123456789abcdef0123456789abcdef01234567
+      SENTINEL_PORT: "8080"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose configuration
+        run: docker compose config --quiet
+      - name: Build images
+        run: docker compose build

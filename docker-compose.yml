@@ -1,4 +1,3 @@
-
 services:
 
   postgres:
@@ -13,7 +12,6 @@ services:
       - "127.0.0.1:5432:5432"
     volumes:
       - sentinel_postgres_data:/var/lib/postgresql/data
-
     healthcheck:
       test:
         - CMD-SHELL
@@ -21,6 +19,57 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  migrate:
+    build: ./backend
+    container_name: sentinel-migrate
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://sentinel:${POSTGRES_PASSWORD:?Set database password}@postgres:5432/sentinel
+    command: ["alembic", "upgrade", "head"]
+
+  api:
+    build: ./backend
+    container_name: sentinel-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql+asyncpg://sentinel:${POSTGRES_PASSWORD:?Set database password}@postgres:5432/sentinel
+      JWT_SECRET: ${JWT_SECRET:?Set JWT secret}
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  web:
+    build: ./frontend
+    container_name: sentinel-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${SENTINEL_PORT:-8080}:8080"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 12
 
 volumes:
   sentinel_postgres_data:
