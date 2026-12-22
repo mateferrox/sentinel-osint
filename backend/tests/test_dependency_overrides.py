@@ -1,9 +1,13 @@
 import pytest
+from unittest.mock import AsyncMock, MagicMock
 from fastapi.testclient import TestClient
 from app.main import app
-from app.api.routes.search import (get_search_service, get_persistence_service)
+from app.api.routes.search import (get_search_service)
+from app.db.models import AnalysisRecord
+from app.db.session import get_db
 from app.models.analysis import AnalysisResponse
 from app.models.search import (Platform, SearchRequest, SocialProfile)
+from app.security.access import Principal, analyst
 
 client = TestClient(app)
 
@@ -33,32 +37,34 @@ class FakeSearchService:
         )
 
 
-class FakePersistenceService:
-
-    def __init__(self):
-        self.saved: list[AnalysisResponse] = []
-
-    async def save_analysis(self, analysis: AnalysisResponse) -> str:
-        self.saved.append(analysis)
-        return analysis.search_id
-
-
 @pytest.fixture
-def fake_persistence():
-    return FakePersistenceService()
-
-
-@pytest.fixture
-def fake_service(fake_persistence):
+def fake_service():
     fake = FakeSearchService()
-    app.dependency_overrides[get_search_service] = lambda: fake
-    app.dependency_overrides[get_persistence_service] = lambda: fake_persistence
+    session = MagicMock()
+    session.flush = AsyncMock()
+    session.begin = MagicMock(return_value = AsyncMock())
 
-    yield fake
+    async def override_get_db():
+        yield session
+
+    previous = dict(app.dependency_overrides)
+    app.dependency_overrides[get_search_service] = lambda: fake
+    app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[analyst] = lambda: Principal(
+        user_id = "lab-user",
+        username = "lab",
+        role = "analyst",
+        session_id = "lab-session",
+    )
+
+    yield fake, session
 
     app.dependency_overrides.clear()
-    
-def test_search_uses_fake_service(fake_service, fake_persistence):
+    app.dependency_overrides.update(previous)
+
+
+def test_search_uses_fake_service(fake_service):
+    fake_service, session = fake_service
     response = client.post(
         "/api/v1/search/",
         json = {
@@ -76,5 +82,7 @@ def test_search_uses_fake_service(fake_service, fake_persistence):
     assert data["profiles"][0]["username"] == "fake_user"
     assert len(fake_service.calls) == 1
     assert fake_service.calls[0].first_name == "Mario"
-    assert len(fake_persistence.saved) == 1
-    assert fake_persistence.saved[0].search_id == "fake-search-id"
+    assert any(
+        isinstance(call.args[0], AnalysisRecord)
+        for call in session.add.call_args_list
+    )

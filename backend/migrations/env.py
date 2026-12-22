@@ -8,6 +8,7 @@ from alembic import context
 from app.core.database_config import (get_database_settings)
 from app.db.base import Base
 import app.db.models
+import app.security.models
 
 config = context.config
 

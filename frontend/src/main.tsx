@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { AuthGate, Operator, type Identity } from "./Auth";
 import {
   HashRouter,
   NavLink,
@@ -7,8 +8,6 @@ import {
   useNavigate,
 } from "react-router-dom";
 import {
-  QueryClient,
-  QueryClientProvider,
   useQuery,
   useMutation,
   useQueryClient,
@@ -41,7 +40,7 @@ import "./style.css";
 import { GraphView } from "./Graph";
 import { Network } from "lucide-react";
 
-function App() {
+function App({ user, logout }: { user: Identity; logout: () => void }) {
   const client = useQueryClient();
   const nav = useNavigate();
   const path = useLocation().pathname;
@@ -118,6 +117,7 @@ function App() {
           ))}
         </nav>
         <footer>
+          <Operator user={user} logout={logout} />
           <i /> {demo ? "Demo locale" : "FastAPI locale"}
           <br />
           Solo dati sintetici
@@ -135,7 +135,11 @@ function App() {
                 (path === "/nuova" ? "Nuova analisi" : "Scheda caso")}
             </h1>
           </div>
-          <button className="primary" onClick={() => nav("/nuova")}>
+          <button
+            className="primary"
+            disabled={user.role !== "analyst"}
+            onClick={() => nav("/nuova")}
+          >
             <Plus />
             Nuova analisi
           </button>
@@ -182,7 +186,11 @@ function App() {
             ))}
             <button
               className="primary"
-              disabled={!selected.length || start.isPending}
+              disabled={
+                !selected.length ||
+                start.isPending ||
+                user.role !== "analyst"
+              }
               onClick={() => start.mutate(selected)}
             >
               {start.isPending ? "Elaborazione…" : "Avvia analisi"}
@@ -275,7 +283,9 @@ function App() {
             <button
               className="primary"
               disabled={
-                ai.isPending || (!demo && confirm !== current.analysis_id)
+                ai.isPending ||
+                (!demo && confirm !== current.analysis_id) ||
+                user.role !== "analyst"
               }
               onClick={() => {
                 setConfirm("");
@@ -399,11 +409,10 @@ function App() {
     </>
   );
 }
-const client = new QueryClient();
 createRoot(document.getElementById("root")!).render(
-  <QueryClientProvider client={client}>
-    <HashRouter>
-      <App />
-    </HashRouter>
-  </QueryClientProvider>,
+  <HashRouter>
+    <AuthGate>
+      {(user, logout) => <App user={user} logout={logout} />}
+    </AuthGate>
+  </HashRouter>,
 );

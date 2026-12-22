@@ -1,4 +1,4 @@
-import axios from "axios";
+import { http } from "./http";
 import { demo, demoProviderSelections, platforms, type Case, type Report } from "./api";
 
 export type Kind = "analysis" | "provider" | "evidence" | "verification" | "report";
@@ -25,7 +25,7 @@ export type GraphData = {
 
 export async function fetchGraph(c: Case, reports: Report[],): Promise<GraphData> {
     if (!demo) {
-        const { data } = await axios.get<GraphData>("/api/v1/graph/" + encodeURIComponent(c.analysis_id));
+        const { data } = await http.get<GraphData>("/graph/" + encodeURIComponent(c.analysis_id));
 
         if (data.simulated !== true) {
             throw Error("Solo laboratorio");

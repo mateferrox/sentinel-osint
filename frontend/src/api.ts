@@ -1,4 +1,4 @@
-import axios from "axios";
+import { http } from "./http";
 export type Case = {
   analysis_id: string;
   created_at: string;
@@ -23,10 +23,6 @@ export type Report = {
   };
 };
 export const demo = import.meta.env.VITE_SOURCE !== "api";
-const http = axios.create({
-  baseURL: "/api/v1",
-  timeout: 110000
-});
 
 export const platforms = ["facebook", "instagram", "tiktok"];
 export const demoProviderSelections = new Map<string, string[]>();
